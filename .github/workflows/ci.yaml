@@ -20,8 +20,8 @@ jobs:
           node-version: 22'
 
       - name: Install dependencies
-        uses: npm ci
+        run: npm ci
 
       - name: Run test
-        uses: npm test
+        run: npm test
 
