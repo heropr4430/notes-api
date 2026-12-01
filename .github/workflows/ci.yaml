@@ -24,3 +24,18 @@ jobs:
       - name: Run test
         run: npm test
 
+  build:
+    needs: test
+    if: github.ref == "refs/heads/main"
+    permissions:
+      packages: write/read
+    steps:
+      - name: log in to GHRC
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u {{ github.actor }} -- password-stdin
+
+      - name: Build docker image
+        run: docker build -t ghcr.io/heropr4430/notes-api:${GITHUB_SHA::7}
+
+      - name: push image
+        run: docker push ghcr.io/heropr4430/notes-api:${GITHUB_SHA::7}
+
