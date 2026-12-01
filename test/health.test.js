@@ -6,7 +6,7 @@ const { createApp } = require('../src/app');
 test('GET /health trả về ok', async () => {
   const res = await request(createApp()).get('/health');
   assert.strictEqual(res.status, 200);
-  assert.deepStrictEqual(res.body, { status: 'ok' });
+  assert.deepStrictEqual(res.body, { status: 'ok', version: 'v4' });
 });
 
 test('POST /notes thiếu text thì trả 400', async () => {
