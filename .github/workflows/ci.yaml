@@ -44,3 +44,11 @@ jobs:
       - name: push image
         run: docker push ghcr.io/heropr4430/notes-api:${GITHUB_SHA::7}
 
+  hello:
+    runs-on: self-hosted
+    steps:
+      - name: run hello
+        run: |
+          whoami
+          hostname
+          docker ps
