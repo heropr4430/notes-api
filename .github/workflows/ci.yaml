@@ -43,3 +43,26 @@ jobs:
 
       - name: push image
         run: docker push ghcr.io/heropr4430/notes-api:${GITHUB_SHA::7}
+
+  deploy-staging:
+    runs-on: self-hosted
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    steps:
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io
+
+      - name: Deploy staging
+        run: |
+          cd ~/staging
+          sed -i "s/^TAG=.*/TAG=.../" .env
+          docker compose pull 
+          docker compose up -d
+      - name: Wait for ready
+        timeout-minutes: 2
+        run: |
+          until curl -fsS localhost:8081/ready; do
+            sleep 5
+          done
