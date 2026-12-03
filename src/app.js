@@ -8,7 +8,7 @@ function createApp() {
 
   // Còn sống không. Không đụng tới DB hay Redis.
   app.get('/health', (req, res) => {
-    res.json({ status: 'ok', version: 'v4'});
+    res.json({ status: 'ok', version: 'v5'});
   });
 
   // Sẵn sàng phục vụ chưa: DB và Redis đều phải trả lời.
