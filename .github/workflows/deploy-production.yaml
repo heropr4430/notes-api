@@ -1,0 +1,35 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag image đã chạy ổn trên taging (7 kí tự)"
+        required: true
+
+jobs:
+  deploy-production:
+    runs-on: self-hosted
+    environment: production
+    permissions:
+      packages: read
+    steps:
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Deploy production
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^[0-9a-f]{7}$ ]] || { echo "Tag sai dạng: $TAG"; exit 1; }
+          cd ~/production
+          TAG=$TAG docker compose pull
+          sed -i "s/^API=.*/API=${TAG}/" .env
+          docker compose up -d
+
+      - name: Wait for ready
+        timeout-minutes: 2
+        run: |
+          until curl -fsS localhost:8081/ready; do
+            sleep 5
+          done
