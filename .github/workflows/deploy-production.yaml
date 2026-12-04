@@ -24,12 +24,12 @@ jobs:
           [[ "$TAG" =~ ^[0-9a-f]{7}$ ]] || { echo "Tag sai dạng: $TAG"; exit 1; }
           cd ~/production
           TAG=$TAG docker compose pull
-          sed -i "s/^API=.*/API=${TAG}/" .env
+          sed -i "s/^TAG=.*/TAG=${TAG}/" .env
           docker compose up -d
 
       - name: Wait for ready
         timeout-minutes: 2
         run: |
-          until curl -fsS localhost:8081/ready; do
+          until curl -fsS localhost:8080/ready; do
             sleep 5
           done
