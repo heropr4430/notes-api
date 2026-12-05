@@ -1,0 +1,15 @@
+name: monitor
+
+on:
+  schedule:
+    - cron:"*/15 * * * * "
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: self-hosted
+    steps:
+      -name: check health
+      runs: |
+        curl -FsS -o /dev/null http://localhost:8080/ready || {echo "8080"; exit 1;}
+        curl -FsS -o /dev/null http://localhost:8080/ready || {echo "8080"; exit 1;}
+      
