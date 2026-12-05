@@ -11,5 +11,5 @@ jobs:
       - name: check health
         run: |
           curl -fsS -o /dev/null http://localhost:8080/ready || { echo "8080"; exit 1; }
-          curl -fsS -o /dev/null http://localhost:8081/ready || { echo "8080"; exit 1; }
+          curl -fsS -o /dev/null http://localhost:8081/ready || { echo "8081"; exit 1; }
       
