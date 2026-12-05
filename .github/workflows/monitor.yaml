@@ -10,6 +10,6 @@ jobs:
     steps:
       - name: check health
         run: |
-          curl -FsS -o /dev/null http://localhost:8080/ready || { echo "8080"; exit 1; }
-          curl -FsS -o /dev/null http://localhost:8080/ready || { echo "8080"; exit 1; }
+          curl -fsS -o /dev/null http://localhost:8080/ready || { echo "8080"; exit 1; }
+          curl -fsS -o /dev/null http://localhost:8081/ready || { echo "8080"; exit 1; }
       
