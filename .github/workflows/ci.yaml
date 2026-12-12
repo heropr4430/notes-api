@@ -53,16 +53,9 @@ jobs:
     steps:
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      
+      - name: Checkout code
+        uses: actions/checkout@v5
 
-      - name: Deploy staging
-        run: |
-          cd ~/staging
-          sed -i "s/^TAG=.*/TAG=${GITHUB_SHA::7}/" .env
-          docker compose pull 
-          docker compose up -d
-      - name: Wait for ready
-        timeout-minutes: 2
-        run: |
-          until curl -fsS localhost:8081/ready; do
-            sleep 5
-          done
+      - name: run script deploy
+        run: /home/deploy/bin/deploy.sh
